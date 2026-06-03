@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Claude local settings
+.claude/
+**/.claude/
+
+# Node (sécurité, au cas où)
+**/node_modules/
+**/dist/
+**/.angular/

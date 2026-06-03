@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <a routerLink="/dashboard" class="brand">🛸 Rick & Morty</a>
+  <div class="nav-links">
+    <a routerLink="/characters" routerLinkActive="active">👤 Personnages</a>
+    <a routerLink="/locations" routerLinkActive="active">🌍 Lieux</a>
+    <a routerLink="/episodes" routerLinkActive="active">📺 Épisodes</a>
+    <a routerLink="/favoris" routerLinkActive="active" class="fav-link">
+      ⭐ Favoris
+      @if (favorisService.nombre() > 0) {
+        <span class="badge">{{ favorisService.nombre() }}</span>
+      }
+    </a>
+    <a routerLink="/contact" routerLinkActive="active">✉️ Contact</a>
+  </div>
+</nav>
+
+<main>
+  <router-outlet />
+</main>

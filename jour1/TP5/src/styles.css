@@ -1,105 +1,161 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+/* ════════════════════════════════════════════════════════════════
+   AURORA — Design system unifié des TP Angular IPSSI
+   Thème sombre indigo / violet / fuchsia · glassmorphism
+   ════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
 
+/* ─── Tokens exposés à Tailwind v4 (utilitaires bg-surface, font-display…) ─── */
 @theme {
-  --font-display: 'Cinzel', serif;
-  --font-body: 'Inter', sans-serif;
-  --color-gold: #FFD700;
-  --color-gold-light: #FFE55C;
-  --color-gold-dark: #B8960C;
-  --color-void: #050508;
-  --color-surface: #0d0d1a;
-  --color-surface-2: #12121f;
-  --color-surface-3: #1a1a2e;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --color-aurora: #818cf8;
+  --color-aurora-strong: #6366f1;
+  --color-aurora-2: #c084fc;
+  --color-aurora-3: #e879f9;
+  --color-void: #08070f;
+  --color-surface: #141026;
+  --color-surface-2: #1b1533;
+  --color-surface-3: #241a40;
 }
 
-* {
-  box-sizing: border-box;
+/* ─── Variables sémantiques (utilisées par les CSS de composants) ─── */
+:root {
+  --bg-deep: #08070f;
+  --bg-mid: #110d22;
+  --bg-card: rgba(22, 17, 43, 0.72);
+  --surface: #141026;
+  --surface-2: #1b1533;
+  --surface-3: #241a40;
+
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-2: #c084fc;
+  --accent-3: #e879f9;
+
+  --text: #e9e7f6;
+  --text-muted: #9c96be;
+
+  --border: rgba(139, 92, 246, 0.22);
+  --radius: 16px;
+  --radius-sm: 10px;
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border);
+  --shadow-glow: 0 0 40px rgba(129, 140, 248, 0.25);
+
+  /* Alias de compatibilité (anciens noms TP5/TP6 -> palette Aurora) */
+  --cyan: var(--accent);
+  --cyan-dim: rgba(129, 140, 248, 0.22);
+  --orange: var(--accent-3);
+  --orange-glow: rgba(232, 121, 249, 0.33);
+  --gold: #fbbf24;
+  --violet: var(--accent-2);
 }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 html, body {
-  background-color: #050508;
-  font-family: 'Inter', sans-serif;
-  color: #e2e2e2;
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(129, 140, 248, 0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(232, 121, 249, 0.12), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 80%, rgba(168, 85, 247, 0.14), transparent),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+  background-attachment: fixed;
   scrollbar-width: thin;
-  scrollbar-color: #FFD700 #0d0d1a;
+  scrollbar-color: var(--accent) var(--surface);
 }
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #0d0d1a; }
-::-webkit-scrollbar-thumb { background: #B8960C; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--accent-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-/* ─── Spinner ─── */
-@keyframes spin-ring {
-  to { transform: rotate(360deg); }
-}
+img { max-width: 100%; height: auto; }
+
+/* ════════════════ Animations partagées ════════════════ */
+@keyframes spin-ring { to { transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse-glow {
-  0%, 100% { opacity: 1; box-shadow: 0 0 20px #FFD700aa; }
-  50%       { opacity: 0.6; box-shadow: 0 0 40px #FFD700; }
+  0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(129, 140, 248, 0.6); }
+  50%      { opacity: 0.6; box-shadow: 0 0 40px rgba(129, 140, 248, 0.9); }
 }
 @keyframes card-shimmer {
   0%   { background-position: -200% center; }
   100% { background-position:  200% center; }
 }
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-6px); }
+  50%      { transform: translateY(-6px); }
 }
 
-.spinner {
-  width: 56px;
-  height: 56px;
-  border: 3px solid #1a1a2e;
-  border-top-color: #FFD700;
-  border-radius: 50%;
-  animation: spin-ring 0.8s linear infinite;
+/* ════════════════ Classes utilitaires partagées ════════════════ */
+
+/* Panneau verre dépoli */
+.glass {
+  background: rgba(22, 17, 43, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
 }
 
-/* ─── Card Glow ─── */
-.card-glow {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Fond aurora / étoilé */
+.star-bg {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(129, 140, 248, 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(232, 121, 249, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.10) 0%, transparent 50%);
 }
+
+/* Carte avec lueur au survol */
+.card-glow { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
 .card-glow:hover {
-  box-shadow: 0 0 0 1px #FFD700, 0 0 20px #FFD70055, 0 8px 32px #00000088;
+  box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(129, 140, 248, 0.33), 0 8px 32px rgba(0, 0, 0, 0.53);
   transform: translateY(-4px) scale(1.02);
 }
 
-/* ─── Gold gradient text ─── */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #FFE55C 0%, #FFD700 40%, #B8960C 100%);
+/* Texte en dégradé (ex-"gold", conservé pour compat) */
+.text-gold-gradient,
+.text-aurora-gradient {
+  background: linear-gradient(135deg, #c4b5fd 0%, #818cf8 40%, #e879f9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ─── Shimmer badge ─── */
+/* Spinner */
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--surface-2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin-ring 0.8s linear infinite;
+}
+
+/* Badge shimmer */
 .shimmer {
-  background: linear-gradient(90deg, #1a1a2e 25%, #2a2a4e 50%, #1a1a2e 75%);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
   background-size: 200% auto;
   animation: card-shimmer 2s linear infinite;
 }
 
-/* ─── Glass panel ─── */
-.glass {
-  background: rgba(13, 13, 26, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 215, 0, 0.12);
-}
-
-/* ─── Star background pattern ─── */
-.star-bg {
-  background-color: #050508;
-  background-image:
-    radial-gradient(circle at 20% 50%, rgba(88, 28, 235, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 50% 80%, rgba(6, 78, 194, 0.06) 0%, transparent 50%);
-}
-
-/* ─── Stat bar ─── */
+/* Barres de stats */
 .stat-bar-track {
-  background: #1a1a2e;
+  background: var(--surface-2);
   border-radius: 999px;
   overflow: hidden;
   height: 8px;
@@ -110,8 +166,8 @@ html, body {
   transition: width 0.6s ease;
 }
 
-/* ─── Rarity badge colours ─── */
-.rarity-common   { color: #a0a0a0; }
-.rarity-rare     { color: #4fc3f7; }
-.rarity-super    { color: #FFD700; }
-.rarity-ultra    { color: #b39ddb; }
+/* Pastilles de rareté (TP5) */
+.rarity-common { color: #a0a0a0; }
+.rarity-rare   { color: #818cf8; }
+.rarity-super  { color: #e879f9; }
+.rarity-ultra  { color: #c084fc; }

@@ -103,7 +103,7 @@
 }
 
 .dex-btn--primary {
-  background: linear-gradient(135deg, var(--orange), #ff8f4c);
+  background: linear-gradient(135deg, var(--orange), #f0abfc);
   color: #0a0a0a;
   box-shadow: 0 4px 20px var(--orange-glow);
 }
@@ -119,7 +119,7 @@
 }
 
 .dex-btn--ghost:hover:not(:disabled) {
-  background: rgba(0, 229, 255, 0.1);
+  background: rgba(129, 140, 248, 0.1);
   box-shadow: var(--shadow-glow);
 }
 
@@ -192,7 +192,7 @@
 .dex-card__img-wrap {
   aspect-ratio: 1;
   padding: 1rem;
-  background: linear-gradient(180deg, rgba(0, 229, 255, 0.06) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.06) 0%, transparent 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -268,8 +268,8 @@
   gap: 1rem;
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius);
-  background: rgba(255, 107, 44, 0.1);
-  border: 1px solid rgba(255, 107, 44, 0.4);
+  background: rgba(232, 121, 249, 0.1);
+  border: 1px solid rgba(232, 121, 249, 0.4);
 }
 
 .dex-alert__icon {

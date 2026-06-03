@@ -1,14 +1,36 @@
-h1 { text-align: center; text-transform: capitalize; }
+h1 {
+  text-align: center;
+  text-transform: capitalize;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #c4b5fd, #818cf8 45%, #e879f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 
 .search {
   display: block;
   width: 100%;
   max-width: 360px;
-  margin: 0 auto 24px;
-  padding: 12px 16px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  margin: 0 auto 28px;
+  padding: 12px 18px;
+  color: var(--text);
+  background: rgba(22, 17, 43, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 999px;
   font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.search::placeholder { color: var(--text-muted); }
+
+.search:focus {
+  border-color: var(--accent);
+  background: rgba(22, 17, 43, 0.85);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18);
 }
 
 .grid {
@@ -18,21 +40,52 @@ h1 { text-align: center; text-transform: capitalize; }
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px;
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 14px;
+  padding: 16px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   text-decoration: none;
-  color: #333;
-  transition: transform 0.15s, box-shadow 0.15s;
+  color: var(--text);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-.card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
-.card img  { width: 96px; height: 96px; object-fit: contain; }
-.card .num { font-size: 12px; color: #999; }
-.card .name { text-transform: capitalize; font-weight: 600; }
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
 
-.info { text-align: center; color: #888; padding: 32px; }
+.card img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s;
+}
+
+.card:hover img { transform: scale(1.08); }
+
+.card .num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.card .name {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.info {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 32px;
+}

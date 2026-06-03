@@ -16,7 +16,7 @@
 .detail-back:hover {
   color: var(--cyan);
   border-color: var(--cyan);
-  background: rgba(0, 229, 255, 0.08);
+  background: rgba(129, 140, 248, 0.08);
   text-shadow: none;
 }
 
@@ -72,14 +72,14 @@
   border-radius: var(--radius);
   background:
     radial-gradient(circle at 50% 30%, var(--cyan-dim), transparent 60%),
-    linear-gradient(145deg, rgba(0, 229, 255, 0.08), rgba(168, 85, 247, 0.08));
+    linear-gradient(145deg, rgba(129, 140, 248, 0.08), rgba(168, 85, 247, 0.08));
   border: 1px solid var(--border);
 }
 
 .detail-hero__frame img {
   max-height: 280px;
   object-fit: contain;
-  filter: drop-shadow(0 12px 32px rgba(0, 229, 255, 0.25));
+  filter: drop-shadow(0 12px 32px rgba(129, 140, 248, 0.25));
 }
 
 .detail-hero__id {
@@ -126,15 +126,15 @@
 }
 
 .detail-tag--level {
-  background: rgba(0, 229, 255, 0.15);
+  background: rgba(129, 140, 248, 0.15);
   color: var(--cyan);
-  border: 1px solid rgba(0, 229, 255, 0.35);
+  border: 1px solid rgba(129, 140, 248, 0.35);
 }
 
 .detail-tag--type {
-  background: rgba(255, 107, 44, 0.15);
+  background: rgba(232, 121, 249, 0.15);
   color: var(--orange);
-  border: 1px solid rgba(255, 107, 44, 0.35);
+  border: 1px solid rgba(232, 121, 249, 0.35);
 }
 
 .detail-tag--attr {
@@ -148,7 +148,7 @@
   padding: 1.25rem 1.5rem;
   border-left: 3px solid var(--orange);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: rgba(255, 107, 44, 0.06);
+  background: rgba(232, 121, 249, 0.06);
   font-size: 0.95rem;
   font-style: italic;
   line-height: 1.65;

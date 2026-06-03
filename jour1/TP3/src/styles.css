@@ -1,3 +1,173 @@
-/* You can add global styles to this file, and also import other style files */
+/* ════════════════════════════════════════════════════════════════
+   AURORA — Design system unifié des TP Angular IPSSI
+   Thème sombre indigo / violet / fuchsia · glassmorphism
+   ════════════════════════════════════════════════════════════════ */
 
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
+
+/* ─── Tokens exposés à Tailwind v4 (utilitaires bg-surface, font-display…) ─── */
+@theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --color-aurora: #818cf8;
+  --color-aurora-strong: #6366f1;
+  --color-aurora-2: #c084fc;
+  --color-aurora-3: #e879f9;
+  --color-void: #08070f;
+  --color-surface: #141026;
+  --color-surface-2: #1b1533;
+  --color-surface-3: #241a40;
+}
+
+/* ─── Variables sémantiques (utilisées par les CSS de composants) ─── */
+:root {
+  --bg-deep: #08070f;
+  --bg-mid: #110d22;
+  --bg-card: rgba(22, 17, 43, 0.72);
+  --surface: #141026;
+  --surface-2: #1b1533;
+  --surface-3: #241a40;
+
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-2: #c084fc;
+  --accent-3: #e879f9;
+
+  --text: #e9e7f6;
+  --text-muted: #9c96be;
+
+  --border: rgba(139, 92, 246, 0.22);
+  --radius: 16px;
+  --radius-sm: 10px;
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border);
+  --shadow-glow: 0 0 40px rgba(129, 140, 248, 0.25);
+
+  /* Alias de compatibilité (anciens noms TP5/TP6 -> palette Aurora) */
+  --cyan: var(--accent);
+  --cyan-dim: rgba(129, 140, 248, 0.22);
+  --orange: var(--accent-3);
+  --orange-glow: rgba(232, 121, 249, 0.33);
+  --gold: #fbbf24;
+  --violet: var(--accent-2);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(129, 140, 248, 0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(232, 121, 249, 0.12), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 80%, rgba(168, 85, 247, 0.14), transparent),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+  background-attachment: fixed;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--surface);
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--accent-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+img { max-width: 100%; height: auto; }
+
+/* ════════════════ Animations partagées ════════════════ */
+@keyframes spin-ring { to { transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(129, 140, 248, 0.6); }
+  50%      { opacity: 0.6; box-shadow: 0 0 40px rgba(129, 140, 248, 0.9); }
+}
+@keyframes card-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* ════════════════ Classes utilitaires partagées ════════════════ */
+
+/* Panneau verre dépoli */
+.glass {
+  background: rgba(22, 17, 43, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+/* Fond aurora / étoilé */
+.star-bg {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(129, 140, 248, 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(232, 121, 249, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.10) 0%, transparent 50%);
+}
+
+/* Carte avec lueur au survol */
+.card-glow { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.card-glow:hover {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(129, 140, 248, 0.33), 0 8px 32px rgba(0, 0, 0, 0.53);
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Texte en dégradé (ex-"gold", conservé pour compat) */
+.text-gold-gradient,
+.text-aurora-gradient {
+  background: linear-gradient(135deg, #c4b5fd 0%, #818cf8 40%, #e879f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Spinner */
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--surface-2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin-ring 0.8s linear infinite;
+}
+
+/* Badge shimmer */
+.shimmer {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% auto;
+  animation: card-shimmer 2s linear infinite;
+}
+
+/* Barres de stats */
+.stat-bar-track {
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  height: 8px;
+}
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* Pastilles de rareté (TP5) */
+.rarity-common { color: #a0a0a0; }
+.rarity-rare   { color: #818cf8; }
+.rarity-super  { color: #e879f9; }
+.rarity-ultra  { color: #c084fc; }

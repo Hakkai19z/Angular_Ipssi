@@ -1,4 +1,4 @@
-<div class="bg-gradient-to-br from-sky-500 to-blue-700 text-white rounded-2xl p-6 w-72 shadow-2xl">
+<div class="bg-gradient-to-br from-indigo-500 to-violet-700 text-white rounded-2xl p-6 w-72 shadow-2xl">
 
   <form (ngSubmit)="rechercher()" class="flex gap-2 mb-5">
     <input
@@ -28,7 +28,7 @@
   @if (!chargement() && !erreur() && meteo()) {
     <div>
       <h2 class="text-3xl font-bold mb-1">{{ meteo().ville }}</h2>
-      <p class="text-sm text-blue-200 mb-4">Météo actuelle</p>
+      <p class="text-sm text-indigo-200 mb-4">Météo actuelle</p>
 
       <div class="flex items-center justify-between mb-4">
         <span class="text-6xl font-extrabold">{{ meteo().temperature }}°C</span>
@@ -40,13 +40,13 @@
       <div class="flex justify-between border-t border-white/30 pt-4 text-sm">
         <div class="flex flex-col items-center gap-1">
           <lucide-icon [img]="Droplets" size="20" />
-          <span class="text-blue-200 text-xs">Humidité</span>
+          <span class="text-indigo-200 text-xs">Humidité</span>
           <span class="font-semibold">{{ meteo().humidite }}%</span>
         </div>
         <div class="w-px bg-white/30"></div>
         <div class="flex flex-col items-center gap-1">
           <lucide-icon [img]="Wind" size="20" />
-          <span class="text-blue-200 text-xs">Vent</span>
+          <span class="text-indigo-200 text-xs">Vent</span>
           <span class="font-semibold">{{ meteo().vent }} km/h</span>
         </div>
       </div>
